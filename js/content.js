@@ -34,6 +34,14 @@ window.SITE_CONTENT = {
     feedModeHint: '食字模式已开 · 划过或点击文字投喂锦鲤',
     eatenCount: '锦鲤已食 {n} 字',
     restoreText: '复原文字',
+    seasons: {
+      spring: { label: '春', mood: '春樱浅涧' },
+      summer: { label: '夏', mood: '青瓷夏池' },
+      autumn: { label: '秋', mood: '秋枫暖石' },
+      winter: { label: '冬', mood: '霜雪寒潭' },
+      autoTip: '跟随真实日期：{mood}（点击切换四季）',
+      manualTip: '预览季节：{mood}（点击继续切换，回到当季自动恢复实时）'
+    },
     footerNote: '© 2026 青砚 · 脱敏示例页面 · 点击任意正文文字可投喂锦鲤',
     backToTop: '↑ 回到卷首',
 
@@ -169,6 +177,14 @@ window.SITE_CONTENT = {
     eatenCountOne: 'Koi ate 1 word',
     eatenCount: 'Koi ate {n} words',
     restoreText: 'Restore',
+    seasons: {
+      spring: { label: 'Spring', mood: 'Blossom Pond' },
+      summer: { label: 'Summer', mood: 'Celadon Pool' },
+      autumn: { label: 'Autumn', mood: 'Amber Maple' },
+      winter: { label: 'Winter', mood: 'Frost Pond' },
+      autoTip: 'Synced to real date: {mood} (Click to preview seasons)',
+      manualTip: 'Previewing {mood} (Click to cycle; returns to live date)'
+    },
     footerNote: '© 2026 Qingyan · Anonymized Profile · Click any text to feed the koi',
     backToTop: '↑ Back to top',
 

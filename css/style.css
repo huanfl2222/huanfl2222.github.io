@@ -13,12 +13,16 @@
   --cinnabar: #b84332;
   --hairline: rgba(22, 38, 40, 0.14);
   --hairline-strong: rgba(22, 38, 40, 0.28);
+  --masthead-bg-top: rgba(214, 221, 219, 0.78);
+  --masthead-bg-mid: rgba(214, 221, 219, 0.42);
+  --season-dot: #2a5b5f;
 
   /* 轻薄半透明宣纸卡片：让水下锦鲤游过时呈现出柔和“隔纸观鱼”透影 */
   --paper-bg: rgba(246, 248, 244, 0.50);
   --paper-bg-hover: rgba(249, 250, 247, 0.66);
   --paper-border: rgba(255, 255, 255, 0.52);
   --paper-shadow: 0 10px 30px rgba(22, 38, 40, 0.055);
+  --portrait-filter: none;
 
   --pad-x: clamp(20px, 4.8vw, 64px);
   --layout-max: 1240px;
@@ -27,6 +31,73 @@
   --font-zh-display: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
   --font-en-display: 'Cormorant Garamond', 'Baskerville', 'Georgia', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+/* 四季主题色阶：克制低饱和矿物颜料，保证全季节文字对比度 > 8.5:1 */
+html[data-season="spring"] {
+  --wall: #dfd9d8;
+  --ink: #1f242b;
+  --ink-secondary: rgba(31, 36, 43, 0.72);
+  --ink-muted: rgba(31, 36, 43, 0.52);
+  --accent: #3d6d63;
+  --cinnabar: #c25766;
+  --hairline: rgba(31, 36, 43, 0.14);
+  --hairline-strong: rgba(31, 36, 43, 0.26);
+  --masthead-bg-top: rgba(223, 217, 216, 0.78);
+  --masthead-bg-mid: rgba(223, 217, 216, 0.42);
+  --season-dot: #d06f7e;
+  --paper-bg: rgba(252, 248, 247, 0.52);
+  --paper-bg-hover: rgba(254, 251, 250, 0.68);
+  --portrait-filter: saturate(0.94) brightness(1.03);
+}
+
+html[data-season="summer"] {
+  --wall: #d6dddb;
+  --ink: #162628;
+  --ink-secondary: rgba(22, 38, 40, 0.72);
+  --ink-muted: rgba(22, 38, 40, 0.52);
+  --accent: #2a5b5f;
+  --cinnabar: #b84332;
+  --masthead-bg-top: rgba(214, 221, 219, 0.78);
+  --masthead-bg-mid: rgba(214, 221, 219, 0.42);
+  --season-dot: #2f7268;
+  --paper-bg: rgba(246, 248, 244, 0.50);
+  --paper-bg-hover: rgba(249, 250, 247, 0.66);
+  --portrait-filter: none;
+}
+
+html[data-season="autumn"] {
+  --wall: #dfd8cd;
+  --ink: #25201b;
+  --ink-secondary: rgba(37, 32, 27, 0.72);
+  --ink-muted: rgba(37, 32, 27, 0.54);
+  --accent: #7e5232;
+  --cinnabar: #b84429;
+  --hairline: rgba(37, 32, 27, 0.15);
+  --hairline-strong: rgba(37, 32, 27, 0.28);
+  --masthead-bg-top: rgba(223, 216, 205, 0.78);
+  --masthead-bg-mid: rgba(223, 216, 205, 0.42);
+  --season-dot: #c47e34;
+  --paper-bg: rgba(252, 248, 241, 0.54);
+  --paper-bg-hover: rgba(254, 251, 246, 0.70);
+  --portrait-filter: sepia(0.14) saturate(0.95);
+}
+
+html[data-season="winter"] {
+  --wall: #d2dbe3;
+  --ink: #162230;
+  --ink-secondary: rgba(22, 34, 48, 0.72);
+  --ink-muted: rgba(22, 34, 48, 0.54);
+  --accent: #345773;
+  --cinnabar: #ab3c3c;
+  --hairline: rgba(22, 34, 48, 0.14);
+  --hairline-strong: rgba(22, 34, 48, 0.26);
+  --masthead-bg-top: rgba(210, 219, 227, 0.78);
+  --masthead-bg-mid: rgba(210, 219, 227, 0.42);
+  --season-dot: #5b82a4;
+  --paper-bg: rgba(246, 250, 254, 0.54);
+  --paper-bg-hover: rgba(250, 252, 255, 0.70);
+  --portrait-filter: hue-rotate(8deg) saturate(0.92) brightness(1.03);
 }
 
 *,
@@ -41,6 +112,7 @@ html {
   font-family: var(--font-body);
   font-size: 16px;
   scroll-padding-top: 84px;
+  transition: background-color 0.65s ease, color 0.45s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -86,9 +158,10 @@ body {
   border-radius: 3px;
 }
 
-/* 底层水波焦散 + 中底层水墨锦鲤 + 上层墨韵食字特效 + 静态兜底 */
+/* 底层水波焦散 + 中底层水墨锦鲤 + 四季飘落意象 + 上层墨韵食字特效 + 静态兜底 */
 #light-canvas,
 #koi-canvas,
+#season-canvas,
 #ink-fx-canvas {
   position: fixed;
   inset: 0;
@@ -104,6 +177,10 @@ body {
 
 #koi-canvas {
   z-index: -1;
+}
+
+#season-canvas {
+  z-index: 26;
 }
 
 /* 投喂或食字模式时锦鲤优雅浮至水面，清晰吞食脱离纸面的文字 */
@@ -134,8 +211,9 @@ body.koi-surfacing #koi-canvas {
   top: 0;
   z-index: 40;
   padding: 0 var(--pad-x);
-  background: linear-gradient(180deg, rgba(214, 221, 219, 0.76) 0%, rgba(214, 221, 219, 0.42) 72%, rgba(214, 221, 219, 0) 100%);
+  background: linear-gradient(180deg, var(--masthead-bg-top) 0%, var(--masthead-bg-mid) 72%, rgba(214, 221, 219, 0) 100%);
   backdrop-filter: blur(8px);
+  transition: background 0.6s ease;
 }
 
 .masthead-inner {
@@ -185,7 +263,39 @@ html:lang(zh) .brand-text {
 .masthead-right {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+}
+
+.season-toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: rgba(246, 248, 244, 0.44);
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.season-toggle:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  background: rgba(250, 251, 248, 0.72);
+}
+
+.season-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--season-dot);
+  transition: background-color 0.4s ease;
 }
 
 .feed-toggle {
@@ -409,6 +519,8 @@ html:lang(zh) .location-tag {
   object-position: center 42%;
   display: block;
   user-select: none;
+  filter: var(--portrait-filter);
+  transition: filter 0.6s ease;
 }
 
 .name-row {
@@ -1133,6 +1245,32 @@ html:lang(zh) .bibtex-btn {
 
   .masthead-inner {
     height: 56px;
+    gap: 8px;
+  }
+
+  .brand-text {
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .masthead-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .season-toggle,
+  .feed-toggle {
+    padding: 0 9px;
+    font-size: 12px;
+    gap: 5px;
+    min-height: 36px;
+  }
+
+  .lang-opt {
+    min-width: 28px;
+    padding: 0 4px;
+    font-size: 12px;
   }
 
   .portrait-block {
@@ -1174,6 +1312,7 @@ html:lang(zh) .bibtex-btn {
 
   #light-canvas,
   #koi-canvas,
+  #season-canvas,
   #ink-fx-canvas,
   .wall-fallback,
   .masthead,

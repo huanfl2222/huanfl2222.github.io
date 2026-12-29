@@ -21,6 +21,8 @@
     brandMark: document.getElementById('brand-mark'),
     brandText: document.getElementById('brand-text'),
     locationTag: document.getElementById('location-tag'),
+    seasonToggle: document.getElementById('season-toggle'),
+    seasonLabel: document.getElementById('season-label'),
     feedToggle: document.getElementById('feed-toggle'),
     feedLabel: document.getElementById('feed-label'),
     koiRestoreBtn: document.getElementById('koi-restore-btn'),
@@ -340,6 +342,7 @@
     if (els.feedLabel && t.feedButton) els.feedLabel.textContent = t.feedButton;
     if (els.feedToggle && t.feedButtonTitle) els.feedToggle.title = t.feedButtonTitle;
     if (els.koiRestoreBtn && t.restoreText) els.koiRestoreBtn.textContent = t.restoreText;
+    updateSeasonUI(t);
 
     if (els.copyToast) els.copyToast.classList.remove('is-visible');
 
@@ -409,6 +412,25 @@
   if (els.brandMark) {
     els.brandMark.addEventListener('click', scrollToPageTop);
   }
+
+  function updateSeasonUI(dict) {
+    const t = dict || DATA[currentLang] || DATA.zh;
+    if (!t.seasons || !els.seasonToggle || !els.seasonLabel) return;
+    const sys = window.SeasonSystem;
+    const season = sys ? sys.getSeason() : (document.documentElement.getAttribute('data-season') || 'winter');
+    const auto = sys ? sys.isAuto() : true;
+    const info = t.seasons[season] || t.seasons.winter;
+
+    els.seasonLabel.textContent = info.label;
+    const tipTpl = auto ? t.seasons.autoTip : t.seasons.manualTip;
+    const tip = tipTpl.replace('{mood}', info.mood);
+    els.seasonToggle.title = tip;
+    els.seasonToggle.setAttribute('aria-label', tip);
+  }
+
+  window.addEventListener('site:seasonchange', () => {
+    updateSeasonUI();
+  });
 
   render(currentLang);
   setupScrollSpy();

@@ -24,14 +24,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="css/style.css?v=2027">
+  <link rel="stylesheet" href="css/style.css?v=2029">
 </head>
 <body>
   <a class="skip-link" id="skip-link" href="#main-content">跳至正文内容</a>
 
-  <!-- 实时光学水波焦散、水下锦鲤与墨韵食字特效画布 -->
+  <!-- 实时光学水波焦散、水下锦鲤、四季飘落意象与墨韵食字特效画布 -->
   <canvas id="light-canvas" aria-hidden="true"></canvas>
   <canvas id="koi-canvas" aria-hidden="true"></canvas>
+  <canvas id="season-canvas" aria-hidden="true"></canvas>
   <canvas id="ink-fx-canvas" aria-hidden="true"></canvas>
   <div class="wall-fallback" aria-hidden="true"></div>
 
@@ -45,6 +46,10 @@
 
       <div class="masthead-right">
         <span class="location-tag" id="location-tag">UTC+8</span>
+        <button type="button" class="season-toggle" id="season-toggle" title="跟随真实日期，点击循环预览春夏秋冬">
+          <span class="season-dot" aria-hidden="true"></span>
+          <span class="season-label" id="season-label">冬</span>
+        </button>
         <button type="button" class="feed-toggle" id="feed-toggle" aria-pressed="false" title="开启后划过文字即可喂鱼">
           <span class="feed-dot" aria-hidden="true"></span>
           <span class="feed-label" id="feed-label">食字</span>
@@ -263,9 +268,10 @@
     <button type="button" class="koi-restore-btn" id="koi-restore-btn">复原文字</button>
   </div>
 
-  <script src="js/content.js?v=2028" defer></script>
-  <script src="js/app.js?v=2028" defer></script>
-  <script src="js/light.js?v=2028" defer></script>
-  <script src="js/koi.js?v=2028" defer></script>
+  <script src="js/content.js?v=2029" defer></script>
+  <script src="js/seasons.js?v=2029" defer></script>
+  <script src="js/app.js?v=2029" defer></script>
+  <script src="js/light.js?v=2029" defer></script>
+  <script src="js/koi.js?v=2029" defer></script>
 </body>
 </html>
