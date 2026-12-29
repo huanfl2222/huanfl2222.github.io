@@ -2,5 +2,5 @@
   <rect width="64" height="64" rx="14" fill="#d6dddb"/>
   <circle cx="46" cy="20" r="18" fill="none" stroke="#f7f8f4" stroke-width="2" opacity="0.85"/>
   <circle cx="46" cy="20" r="11" fill="none" stroke="#2a5b5f" stroke-width="1.2" opacity="0.28"/>
-  <text x="29" y="43" text-anchor="middle" font-family="'Shippori Mincho', 'Songti SC', Georgia, serif" font-size="30" font-weight="500" fill="#162628">方</text>
+  <text x="29" y="43" text-anchor="middle" font-family="'Shippori Mincho', 'Songti SC', Georgia, serif" font-size="30" font-weight="500" fill="#162628">砚</text>
 </svg>
