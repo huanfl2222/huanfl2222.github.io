@@ -422,6 +422,9 @@
     const info = t.seasons[season] || t.seasons.winter;
 
     els.seasonLabel.textContent = info.label;
+    if (els.locationTag && info.mood) {
+      els.locationTag.textContent = info.mood;
+    }
     const tipTpl = auto ? t.seasons.autoTip : t.seasons.manualTip;
     const tip = tipTpl.replace('{mood}', info.mood);
     els.seasonToggle.title = tip;

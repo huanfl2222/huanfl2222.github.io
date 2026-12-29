@@ -35,10 +35,10 @@ window.SITE_CONTENT = {
     eatenCount: '锦鲤已食 {n} 字',
     restoreText: '复原文字',
     seasons: {
-      spring: { label: '春', mood: '春樱浅涧' },
-      summer: { label: '夏', mood: '青瓷夏池' },
-      autumn: { label: '秋', mood: '秋枫暖石' },
-      winter: { label: '冬', mood: '霜雪寒潭' },
+      spring: { label: '春', mood: '落樱飞燕' },
+      summer: { label: '夏', mood: '荷风微雨' },
+      autumn: { label: '秋', mood: '丹枫银杏' },
+      winter: { label: '冬', mood: '霜雪寒梅' },
       autoTip: '跟随真实日期：{mood}（点击切换四季）',
       manualTip: '预览季节：{mood}（点击继续切换，回到当季自动恢复实时）'
     },
@@ -178,10 +178,10 @@ window.SITE_CONTENT = {
     eatenCount: 'Koi ate {n} words',
     restoreText: 'Restore',
     seasons: {
-      spring: { label: 'Spring', mood: 'Blossom Pond' },
-      summer: { label: 'Summer', mood: 'Celadon Pool' },
-      autumn: { label: 'Autumn', mood: 'Amber Maple' },
-      winter: { label: 'Winter', mood: 'Frost Pond' },
+      spring: { label: 'Spring', mood: 'Sakura & Swallow' },
+      summer: { label: 'Summer', mood: 'Lotus & Rain' },
+      autumn: { label: 'Autumn', mood: 'Maple & Ginkgo' },
+      winter: { label: 'Winter', mood: 'Snow & Plum' },
       autoTip: 'Synced to real date: {mood} (Click to preview seasons)',
       manualTip: 'Previewing {mood} (Click to cycle; returns to live date)'
     },
