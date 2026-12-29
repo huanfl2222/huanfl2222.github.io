@@ -12,7 +12,7 @@
   const DATA = window.SITE_CONTENT;
   if (!DATA) return;
 
-  const STORAGE_KEY = 'fanglin-editorial-lang';
+  const STORAGE_KEY = 'editorial-homepage-lang';
   let currentLang = getInitialLang();
   let toastTimer = null;
 
