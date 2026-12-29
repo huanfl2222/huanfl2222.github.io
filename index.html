@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方林 · 个人主页</title>
+  <meta name="description" content="方林 — 复旦大学计算机科学与技术硕士研究生，研究方向为计算摄影、神经渲染与可微光学。">
+  <meta name="theme-color" content="#d6dddb">
+
+  <!-- Open Graph / 社交分享卡片元信息 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="方林 · Lin Fang">
+  <meta property="og:description" content="复旦大学计算机科学与技术硕士研究生 — 计算摄影、神经渲染与可微光学。">
+  <meta property="og:image" content="assets/avatar.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="方林 · Lin Fang">
+  <meta name="twitter:description" content="复旦大学计算机科学与技术硕士研究生（占位示例主页）。">
+  <link rel="canonical" href="https://huanfanglin.me/">
+
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+
+  <!-- 古典编辑衬线 × 精密等宽字体组合（离线优雅回退本地字体） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css?v=2027">
+</head>
+<body>
+  <a class="skip-link" id="skip-link" href="#main-content">跳至正文内容</a>
+
+  <!-- 实时光学水波焦散、水下锦鲤与墨韵食字特效画布 -->
+  <canvas id="light-canvas" aria-hidden="true"></canvas>
+  <canvas id="koi-canvas" aria-hidden="true"></canvas>
+  <canvas id="ink-fx-canvas" aria-hidden="true"></canvas>
+  <div class="wall-fallback" aria-hidden="true"></div>
+
+  <!-- 顶部极简书眉栏 (<header>) -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="#top" id="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-text" id="brand-text">方林 · 个人志</span>
+      </a>
+
+      <div class="masthead-right">
+        <span class="location-tag" id="location-tag">上海 · UTC+8</span>
+        <button type="button" class="feed-toggle" id="feed-toggle" aria-pressed="false" title="开启后划过文字即可喂鱼">
+          <span class="feed-dot" aria-hidden="true"></span>
+          <span class="feed-label" id="feed-label">食字</span>
+        </button>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <button type="button" class="lang-opt is-active" data-lang="zh" aria-pressed="true">中</button>
+          <span class="lang-slash" aria-hidden="true">/</span>
+          <button type="button" class="lang-opt" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体双栏画册容器 -->
+  <div class="layout" id="top">
+    <!-- 左侧固定个人名帖与章节导引 -->
+    <aside class="rail" id="profile-rail" aria-label="个人简介与目录">
+      <div class="rail-inner">
+        <div class="portrait-block">
+          <figure class="portrait-frame">
+            <img
+              class="portrait-img"
+              id="avatar-img"
+              src="assets/avatar.svg"
+              alt="方林的个人肖像"
+              width="160"
+              height="184"
+              decoding="async"
+            >
+          </figure>
+
+          <div class="name-block">
+            <div class="name-row">
+              <h1 class="name" id="hero-name">方林</h1>
+              <span class="seal" id="name-seal" aria-hidden="true">方</span>
+            </div>
+            <p class="name-sub" id="hero-subname">LIN FANG</p>
+            <p class="role" id="hero-role">复旦大学 · 计算机科学硕士研究生</p>
+          </div>
+        </div>
+
+        <ul class="interest-tags" id="interest-tags" aria-label="研究方向">
+          <li>计算摄影</li>
+          <li>神经渲染</li>
+          <li>可微光学</li>
+        </ul>
+
+        <!-- 实时滚动联动目录（桌面竖排 / 移动端顶栏横向锚点） -->
+        <nav class="toc" id="toc-nav" aria-label="章节导航">
+          <a class="toc-link is-active" href="#about" data-section="about">
+            <span class="toc-num">01</span>
+            <span class="toc-label">简介与方向</span>
+          </a>
+          <a class="toc-link" href="#publications" data-section="publications">
+            <span class="toc-num">02</span>
+            <span class="toc-label">学术论文</span>
+          </a>
+          <a class="toc-link" href="#education" data-section="education">
+            <span class="toc-num">03</span>
+            <span class="toc-label">教育经历</span>
+          </a>
+          <a class="toc-link" href="#honors" data-section="honors">
+            <span class="toc-num">04</span>
+            <span class="toc-label">荣誉奖项</span>
+          </a>
+        </nav>
+
+        <!-- 联系方式与学术档案链接 -->
+        <div class="contact-block">
+          <div class="contact-grid" id="contact-grid">
+            <a href="mailto:lin.fang@example.edu" class="contact-item email-link" data-email="lin.fang@example.edu">
+              <span class="contact-label">邮箱</span>
+              <span class="contact-hint">复制</span>
+            </a>
+            <a href="https://scholar.google.com/" class="contact-item" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">Scholar</span>
+              <span class="contact-hint">↗</span>
+            </a>
+            <a href="https://github.com/" class="contact-item" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">GitHub</span>
+              <span class="contact-hint">↗</span>
+            </a>
+            <a href="https://orcid.org/" class="contact-item" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label">ORCID</span>
+              <span class="contact-hint">↗</span>
+            </a>
+          </div>
+          <p class="copy-toast" id="copy-toast" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧通透长卷正文流 (<main>) -->
+    <main class="stream" id="main-content">
+      <!-- 01 简介与研究关注点 -->
+      <section class="chapter" id="about" aria-labelledby="heading-about">
+        <div class="chapter-head">
+          <span class="chapter-num">01</span>
+          <h2 id="heading-about">简介与方向</h2>
+        </div>
+
+        <div class="about-card paper-surface" id="about-content">
+          <p class="about-lead">
+            目前就读于复旦大学计算机科学技术学院，探索物理光学与机器学习交汇处的成像与感知问题。
+          </p>
+          <p class="about-body">
+            我着迷于自然光影在真实介质中的传播规律，致力于将可微物理模型引入计算成像与三维场景重建，让相机与算法能够更细腻地捕捉高动态范围与复杂光传输细节。（此段为占位自述）
+          </p>
+          <div class="focus-grid" id="focus-grid">
+            <div class="focus-item">
+              <h3>可微光学成像</h3>
+              <p>联合优化衍射相位元件与后端神经重建，突破传统传感器动态范围与景深边界。</p>
+            </div>
+            <div class="focus-item">
+              <h3>动态光传输与渲染</h3>
+              <p>面向自然日光变化场景的隐式神经表征，解耦材质反射率与实时软阴影变化。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 学术论文 -->
+      <section class="chapter" id="publications" aria-labelledby="heading-publications">
+        <div class="chapter-head">
+          <span class="chapter-num">02</span>
+          <h2 id="heading-publications">学术论文</h2>
+        </div>
+
+        <div class="pub-stack" id="pub-list">
+          <article class="pub-card paper-surface">
+            <div class="pub-meta-row">
+              <span class="mono-badge">2026</span>
+              <span class="venue-pill">TPAMI</span>
+            </div>
+            <h3 class="pub-title">
+              <a href="https://doi.org/10.1109/TPAMI.2026.000000" target="_blank" rel="noopener noreferrer">
+                Spatially Varying Phase Masks for Snapshot High-Dynamic-Range Imaging<span class="ext-arrow" aria-hidden="true">↗</span>
+              </a>
+            </h3>
+            <p class="pub-authors"><strong>Lin Fang</strong>, Chenwei Zhou, Minghao Xu, Jianing Shen</p>
+            <p class="pub-venue"><em>IEEE Transactions on Pattern Analysis and Machine Intelligence</em>, 48(3), 1124–1139</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 03 教育经历（竖向时间轴） -->
+      <section class="chapter" id="education" aria-labelledby="heading-education">
+        <div class="chapter-head">
+          <span class="chapter-num">03</span>
+          <h2 id="heading-education">教育经历</h2>
+        </div>
+
+        <ol class="timeline" id="edu-list">
+          <li class="timeline-item is-current">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card paper-surface">
+              <div class="timeline-top">
+                <h3>复旦大学</h3>
+                <span class="mono-time">2025 – 至今</span>
+              </div>
+              <p class="timeline-degree">计算机科学与技术 · 理学硕士</p>
+              <p class="timeline-note">研究方向：计算摄影、神经渲染、可微光学</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="timeline-card paper-surface">
+              <div class="timeline-top">
+                <h3>南京大学</h3>
+                <span class="mono-time">2021 – 2025</span>
+              </div>
+              <p class="timeline-degree">软件工程 · 工学学士</p>
+              <p class="timeline-note">数学与应用数学（辅修）</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- 04 荣誉奖项（双列铭牌网格） -->
+      <section class="chapter" id="honors" aria-labelledby="heading-honors">
+        <div class="chapter-head">
+          <span class="chapter-num">04</span>
+          <h2 id="heading-honors">荣誉奖项</h2>
+        </div>
+
+        <div class="honors-grid" id="honors-list">
+          <article class="honor-card paper-surface">
+            <span class="mono-badge">2025</span>
+            <h3>优秀毕业生</h3>
+            <p>南京大学</p>
+          </article>
+          <article class="honor-card paper-surface">
+            <span class="mono-badge">2024</span>
+            <h3>国家奖学金</h3>
+            <p>中华人民共和国教育部</p>
+          </article>
+          <article class="honor-card paper-surface">
+            <span class="mono-badge">2023</span>
+            <h3>学业一等奖学金</h3>
+            <p>南京大学</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 卷尾页脚 (<footer>) -->
+      <footer class="colophon" id="site-footer">
+        <p class="colophon-note" id="footer-note">© 2026 方林 · 占位示例页面 · 点击任意正文文字可投喂锦鲤</p>
+        <a class="back-to-top" id="back-to-top" href="#top">↑ 回到卷首</a>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 锦鲤食字轻量状态胶囊（有被吃掉的文字或开启食字模式时浮现） -->
+  <div class="koi-hud" id="koi-hud" role="status" aria-live="polite">
+    <span class="koi-hud-text" id="koi-hud-text"></span>
+    <button type="button" class="koi-restore-btn" id="koi-restore-btn">复原文字</button>
+  </div>
+
+  <script src="js/content.js?v=2028" defer></script>
+  <script src="js/app.js?v=2028" defer></script>
+  <script src="js/light.js?v=2028" defer></script>
+  <script src="js/koi.js?v=2028" defer></script>
+</body>
+</html>
