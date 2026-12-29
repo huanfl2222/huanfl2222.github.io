@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640" role="img" aria-label="方林占位头像">
+  <defs>
+    <!-- 晨雾海天与青瓷水色渐变 -->
+    <linearGradient id="sky" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2c595e"/>
+      <stop offset="42%" stop-color="#618d8f"/>
+      <stop offset="72%" stop-color="#b7ccc8"/>
+      <stop offset="100%" stop-color="#e5e8e2"/>
+    </linearGradient>
+
+    <linearGradient id="water" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#90b0ae"/>
+      <stop offset="55%" stop-color="#456c6e"/>
+      <stop offset="100%" stop-color="#1c3538"/>
+    </linearGradient>
+
+    <radialGradient id="mistSun" cx="0.68" cy="0.34" r="0.46">
+      <stop offset="0%" stop-color="#fbf8ee" stop-opacity="0.86"/>
+      <stop offset="48%" stop-color="#f2f3eb" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f2f3eb" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="blurSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <filter id="grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="saturate" values="0" in="noise" result="mono"/>
+      <feComponentTransfer in="mono" result="softNoise">
+        <feFuncA type="linear" slope="0.055"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="softNoise" mode="overlay"/>
+    </filter>
+
+    <clipPath id="clipSq">
+      <rect width="640" height="640"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clipSq)" filter="url(#grain)">
+    <!-- 晨光天际 -->
+    <rect width="640" height="430" fill="url(#sky)"/>
+    <rect width="640" height="460" fill="url(#mistSun)"/>
+
+    <!-- 极简远山叠翠 -->
+    <path d="M0 398 Q128 340 264 374 T515 352 Q582 346 640 368 L640 432 L0 432 Z" fill="#4f7476" opacity="0.36"/>
+    <path d="M0 412 Q180 370 368 398 T640 384 L640 436 L0 436 Z" fill="#325558" opacity="0.48"/>
+
+    <!-- 柔和山间流雾 -->
+    <g filter="url(#blurSoft)" opacity="0.58">
+      <ellipse cx="445" cy="240" rx="185" ry="28" fill="#f7f6ee"/>
+      <ellipse cx="215" cy="376" rx="220" ry="26" fill="#edf2ee"/>
+    </g>
+
+    <!-- 静谧湖面与水光倒影 -->
+    <rect y="424" width="640" height="216" fill="url(#water)"/>
+
+    <!-- 水面细微日光涟漪波纹 -->
+    <g fill="none" stroke="#f6f7f0" stroke-linecap="round" opacity="0.55">
+      <path d="M350 452 Q435 446 520 454" stroke-width="2.6"/>
+      <path d="M312 474 Q425 466 538 476" stroke-width="2.0" opacity="0.72"/>
+      <path d="M368 498 Q448 492 514 500" stroke-width="1.8" opacity="0.52"/>
+      <path d="M295 524 Q410 518 498 526" stroke-width="1.5" opacity="0.38"/>
+      <path d="M126 468 Q192 464 252 470" stroke-width="1.6" opacity="0.36"/>
+    </g>
+
+    <!-- 临水远眺的极简人物背侧剪影 -->
+    <g transform="translate(-14, 18)">
+      <!-- 柔和倒影 -->
+      <path d="M250 490 L338 490 L324 585 L262 585 Z" fill="#132527" opacity="0.22" filter="url(#blurSoft)"/>
+      <!-- 深松墨外套与肩线 -->
+      <path d="M242 496
+               C248 426 266 374 294 360
+               C316 350 342 356 358 378
+               C374 402 384 448 390 496 Z"
+            fill="#162628"/>
+      <!-- 素白衣领高光 -->
+      <path d="M292 362 Q314 384 334 362 L328 386 Q312 396 296 386 Z" fill="#eef1ec" opacity="0.86"/>
+      <!-- 侧脸与清爽短发 -->
+      <path d="M296 354
+               C282 340 282 310 296 294
+               C310 278 338 280 347 298
+               C354 313 351 334 340 348
+               C329 362 308 364 296 354 Z"
+            fill="#142325"/>
+      <!-- 晨光发缘与肩部轮廓光 -->
+      <path d="M318 283 C338 286 351 302 349 322" fill="none" stroke="#f7f5ea" stroke-width="2.6" stroke-linecap="round" opacity="0.62"/>
+      <path d="M342 364 C362 378 374 410 381 452" fill="none" stroke="#e9efe9" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+    </g>
+  </g>
+</svg>
